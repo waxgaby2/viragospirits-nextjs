@@ -17,7 +17,7 @@ return (<section
     relative w-full overflow-hidden
     bg-gradient-to-br
     from-white/80 via-white/75 to-white/70
-    pb-24 pt-20
+    pb-24 pt-20 mt-10
     text-black
     backdrop-blur-md
   "
