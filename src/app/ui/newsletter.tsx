@@ -16,17 +16,17 @@ export function StayInLoop() {
       mx-auto flex flex-col lg:flex-row
       justify-center items-center lg:justify-evenly
          text-center`}>
-<div className={``}>
+<div className={`lg:w-1/2`}>
         <h2 className="text-4xl md:text-5xl font-serif mb-4">
           Stay in the Loop
         </h2>
 
-        <p className=" mb-10 text-md">
+        <p className=" mb-10 text-md lg:text-lg">
           Be the first to hear about new releases, exclusive tastings, and curated events from the distillery.
         </p>
 </div>
         <div className={`flex
-        text-sm lg:text-md
+        text-sm lg:text-md max-md:w-screen
         items-center max-md:flex-col
         gap-2 justify-center`}>
 
@@ -35,11 +35,11 @@ export function StayInLoop() {
             placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className={`w-[80vw] md:w-[350px] px-5 py-4 rounded-md 
+            className={`w-[95vw] md:w-[65vw] lg:w-[350px] px-5 py-4 rounded-md 
             bg-black/80 text-center lg:text-left
-            placeholder-white/80 text-white/80 text-sm 
+            placeholder-white/80 text-white/80 text-sm lg:text-lg 
             shadow-[0_0_4px_2px_rgba(0,0,0,0.5)]
-            active:scale-95
+            active:scale-95 
             focus:outline-none focus:border-red-700/80
             transition-all`}
           />
@@ -47,7 +47,7 @@ export function StayInLoop() {
           <button
             className={`px-8 py-4 bg-red-800/90 hover:bg-red-700
             text-white font-semibold rounded-md
-        text-sm cursor-pointer active:scale-95
+        text-sm cursor-pointer active:scale-95 lg:text-lg
             shadow-[0_0_10px_2px_rgba(0,0,0,0.5)]
             transition-all duration-300 ease-in-out`}
           >

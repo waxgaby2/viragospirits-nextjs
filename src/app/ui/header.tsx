@@ -23,12 +23,14 @@ export function Header() {
   ];
 
   return (
-    <div
-      className={`sticky top-0 z-50 flex w-full items-center
-      justify-between border-b border-white/10
-      bg-gradient-to-br from-neutral-900
-      via-neutral-950 to-black p-1 lg:p-4`}
-    >
+  <div
+  className={`sticky top-0 z-50 flex w-full items-center
+  justify-between border-b border-white/10
+  bg-black
+  bg-gradient-to-br from-neutral-900
+  via-neutral-950 to-black
+  p-1 lg:p-4`}
+>
       <Image
         src="/logo/viragologo.webp"
         alt="virago logo"

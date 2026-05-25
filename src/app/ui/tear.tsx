@@ -1,5 +1,5 @@
 export function Tear(){
-    return (<div className="relative w-full overflow-hidden leading-none">
+    return (<div className="relative w-full overflow-hidden leading-none hidden lg:block">
   <svg
     viewBox="0 0 1440 120"
  className="w-full h-20 rotate-180 drop-shadow-[0_6px_6px_rgba(0,0,0,0.4)]"

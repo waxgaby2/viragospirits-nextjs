@@ -11,6 +11,7 @@ return (
   className="
     relative mx-auto w-[95%] max-w-7xl overflow-hidden
     rounded-[2.5rem] border border-white/10
+    mt-10
     bg-gradient-to-br from-neutral-900 via-black to-neutral-950
     py-16 text-white shadow-[0_0_40px_rgba(0,0,0,0.45)]
     lg:py-24

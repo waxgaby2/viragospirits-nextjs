@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
 <html lang="en" className={`${inter.className} antialiased`}>
-  <body className="min-h-screen bg-white">
+  <body className="min-h-screen">
     <UserProvider>
       {children}
     <Toaster

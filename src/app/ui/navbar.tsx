@@ -67,6 +67,7 @@ export function NavBar() {
         className={`fixed top-0 z-[79]
         flex h-full w-[65vw] max-w-sm
         flex-col gap-4 overflow-auto
+        bg-black
         bg-gradient-to-b from-zinc-900
         via-black to-zinc-900
         px-6 pt-24 text-white/80

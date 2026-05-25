@@ -158,7 +158,8 @@ console.log(product)
               
               font-serif
               text-4xl
-              leading-none
+              leading-14
+              lg:leading-20
               tracking-tight
 
               md:text-6xl
@@ -461,7 +462,7 @@ console.log(product)
           <div>
             <h3
               className={`
-                text-2xl font-serif
+                text-2xl
               `}
             >
               Drop a Review

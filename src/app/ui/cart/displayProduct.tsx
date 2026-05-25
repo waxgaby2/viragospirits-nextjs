@@ -684,7 +684,7 @@ overflow-x-hidden
       className={`
         absolute left-[-20%] top-[10%]
         h-[350px] w-[350px]
-        rounded-full
+        rounded-full hidden lg:block
         bg-red-900/20
         blur-3xl
       `}
@@ -694,7 +694,7 @@ overflow-x-hidden
       className={`
         absolute bottom-[10%] right-[-10%]
         h-[250px] w-[250px]
-        rounded-full
+        rounded-full hidden lg:block
         bg-amber-700/10
         blur-3xl
       `}
