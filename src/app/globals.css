@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f4f0e9;
+  --foreground: #201a17;
+  --wine: #702a32;
+  --cream: #f4f0e9;
 }
 
 @theme inline {
@@ -12,32 +15,37 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* { box-sizing: border-box; }
+html, body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
 }
-
+html { scroll-behavior: smooth; background: var(--background); }
 body {
+  display: block;
+  overflow-x: hidden;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+body > div { width: 100%; min-width: 320px; }
+::selection { background: var(--wine); color: white; }
+
 @layer components {
-.h1 {
-  @apply text-4xl md:text-5xl font-bold tracking-tight;
+  .h1 { @apply text-4xl md:text-5xl font-bold tracking-tight; }
+  .h2 { @apply text-3xl md:text-4xl font-semibold tracking-tight; }
+  .h3 { @apply text-2xl font-semibold; }
+  .p { @apply text-base md:text-lg leading-relaxed text-gray-700; }
 }
 
-.h2 {
-  @apply text-3xl md:text-4xl font-semibold tracking-tight;
-}
-
-.h3 {
-  @apply text-2xl font-semibold;
-}
-
- .p {
-  @apply text-base md:text-lg leading-relaxed text-gray-700;
-}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
