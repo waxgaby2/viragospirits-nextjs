@@ -125,11 +125,11 @@ return (
         className={`flex h-11 w-11
           items-center justify-center
           rounded-full
-          bg-red-800/90 text-xl
+          bg-[#71343a] text-xl
           text-white
           transition-all duration-300
           hover:scale-105
-          hover:bg-red-700
+          hover:bg-[#87434a]
           active:scale-95
           active:bg-white
           active:text-black`}
@@ -167,7 +167,7 @@ return (
           ${
             handleDisable(product)
               ? "cursor-not-allowed bg-gray-500"
-              : "bg-red-800/90 hover:scale-105 hover:bg-red-700 active:bg-white active:text-black"
+              : "bg-[#71343a] hover:scale-105 hover:bg-[#87434a] active:bg-white active:text-black"
           }
         `}
         onClick={() => {
@@ -190,7 +190,7 @@ return (
         ${
           handleSubmit(product)
             ? "cursor-not-allowed bg-gray-500"
-            : "bg-red-800/90 hover:-translate-y-1 hover:bg-white hover:text-black active:scale-95"
+            : "bg-[#71343a] hover:-translate-y-1 hover:bg-[#87434a] active:scale-95"
         }
       `}
       disabled={handleSubmit(product)}
