@@ -2,9 +2,9 @@ import Image from "next/image"
 import { oswald } from "../ui/fonts"
 export default function Page(){
     return (
-   <div className="min-h-screen bg-[#f6f1e8] pt-20 text-neutral-800">
+   <div className="min-h-screen w-full bg-[#f5f1eb] py-16 text-neutral-800 sm:py-20">
   
-  <section className="mx-auto max-w-7xl px-4 lg:px-8">
+  <section className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
     <div className="grid gap-12 lg:grid-cols-3 lg:items-center">
       <div className="space-y-6">
         <p className="text-sm uppercase tracking-[0.35em] text-neutral-500">
@@ -45,7 +45,7 @@ export default function Page(){
     </div>
   </section>
 
-  <section className="mx-auto mt-28 max-w-7xl px-4 lg:px-8">
+  <section className="mx-auto mt-24 max-w-7xl px-4 lg:px-8">
     <div className="mb-16 text-center">
       <p className="mb-4 text-sm uppercase tracking-[0.35em] text-neutral-500">
         Founders
@@ -56,16 +56,16 @@ export default function Page(){
       </h2>
     </div>
 
-    <div className="lg:grid gap-10 lg:gap-5 w-full lg:grid-cols-3 flex flex-col justify-center items-center">
+    <div className="grid w-full grid-cols-1 items-stretch gap-7 sm:grid-cols-2 lg:grid-cols-3">
      
-      <div className="group w-[90%] md:w-150 lg:w-full overflow-hidden rounded-[2rem] bg-white shadow-xl transition duration-500 hover:-translate-y-2">
+      <div className="group w-full overflow-hidden rounded-[2rem] bg-white shadow-xl transition duration-500 hover:-translate-y-2">
         <div className="overflow-hidden">
           <Image
             src="/images/founders/barry.webp"
             alt="Barry Haneberg"
             width={500}
             height={700}
-            className="h-[450px] w-full object-cover transition duration-700 group-hover:scale-105"
+            className="h-[360px] sm:h-[420px] w-full object-cover transition duration-700 group-hover:scale-105"
           />
         </div>
 
@@ -180,7 +180,7 @@ export default function Page(){
     </div>
   </section>
 
-  <section className="relative mt-32 overflow-hidden bg-black py-28 text-white">
+  <section className="relative mt-24 w-full overflow-hidden bg-black py-28 text-white">
     <div className="absolute inset-0 opacity-20">
       <img
         src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1600&auto=format&fit=crop"
