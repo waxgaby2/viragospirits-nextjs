@@ -3,93 +3,47 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
 import { oswald } from "./fonts";
 import { NavBar } from "./navbar";
 import { CartCounter } from "./cartCounter";
 
+const links = [
+  { name: "Home", href: "/" },
+  { name: "Spirits", href: "/products" },
+  { name: "Our Story", href: "/about" },
+  { name: "Tasting Room", href: "/tasting-room" },
+  { name: "Our Process", href: "/process" },
+  { name: "Find Us", href: "/where-to-buy" },
+  { name: "Contact", href: "/contact" },
+];
+
 export function Header() {
   const pathname = usePathname();
-
-  const navLinks = [
-     { name: "Home", href: "/" },
-    { name: "Spirits", href: "/products" },
-    { name: "About Us", href: "/about" },
-    { name: "Tasting Room", href: "/tasting-room" },
-    { name: "Production Process", href: "/process" },
-    { name: "Where To Buy", href: "/where-to-buy" },
-    { name: "Contact", href: "/contact" },
-     
-  ];
-
   return (
-  <div
-  className={`sticky top-0 z-50 flex w-full items-center
-  justify-between border-b border-white/10
-  bg-black
-  bg-gradient-to-br from-neutral-900
-  via-neutral-950 to-black
-  p-1 lg:p-4`}
->
-      <Image
-        src="/logo/viragologo.webp"
-        alt="virago logo"
-        width={170}
-        height={75}
-      />
+    <header className="sticky top-0 z-[100] w-full border-b border-white/10 bg-[#171310]/95 text-white shadow-[0_8px_30px_rgba(0,0,0,.18)] backdrop-blur-xl">
+      <div className="mx-auto flex min-h-[70px] w-full max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-7 lg:min-h-[82px] lg:px-10">
+        <Link href="/" aria-label="Virago Spirits home" className="shrink-0">
+          <Image src="/logo/viragologo.webp" alt="Virago Spirits" width={170} height={75} priority className="h-auto w-[112px] sm:w-[132px] lg:w-[150px]" />
+        </Link>
 
-      <div
-        className={`${oswald.className}
-        m-auto hidden h-full items-center
-        justify-center gap-5 text-[15px]
-        font-light uppercase tracking-widest
-        text-white/80 lg:flex`}
-      >
-        {navLinks.map((link) => {
-          const isActive = pathname === link.href;
+        <nav aria-label="Main navigation" className={`${oswald.className} hidden items-center gap-4 2xl:flex`}>
+          {links.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}
+                className={`relative whitespace-nowrap py-3 text-[11px] font-medium uppercase tracking-[.14em] transition-colors after:absolute after:bottom-1 after:left-0 after:h-px after:bg-[#c18b80] after:transition-all ${active ? "text-[#d7a69b] after:w-full" : "text-white/65 after:w-0 hover:text-white hover:after:w-full"}`}>
+                {item.name}
+              </Link>
+            );
+          })}
+        </nav>
 
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`relative transition-all
-              duration-300 ease-linear
-              ${
-                isActive
-                  ? "text-red-400"
-                  : "hover:text-gray-400"
-              }`}
-            >
-              {link.name}
-
-              {isActive && (
-                <div
-                  className={`absolute left-1/2 top-7
-                  h-0.5 w-4 -translate-x-1/2
-                   bg-red-400`}
-                />
-              )}
-            </Link>
-          );
-        })}
+        <div className="ml-auto flex shrink-0 items-center gap-3 sm:gap-5">
+          <Link href="/tasting-room" className="hidden border border-[#9b6260] bg-[#71343a] px-4 py-3 text-[10px] font-semibold uppercase tracking-[.16em] transition hover:bg-[#87434a] xl:inline-flex">Plan your visit</Link>
+          <CartCounter />
+          <NavBar />
+        </div>
       </div>
-
-      <Link
-        href="/tasting-room"
-        className={`m-auto hidden bg-red-800/90
-        px-8 py-3 text-[13px]
-        font-semibold text-white/80
-        transition-all duration-500
-        ease-in-out hover:bg-white/80
-        hover:text-black active:scale-95 lg:flex`}
-      >
-        PLAN YOUR VISIT
-      </Link>
-
-      <div className="flex gap-6">
-        <CartCounter />
-        <NavBar />
-      </div>
-    </div>
+    </header>
   );
 }
