@@ -1,279 +1,81 @@
 import Link from "next/link";
-import { inter } from "./fonts";
-import { Tear } from "../ui/tear";
-
 
 export function Hero() {
   return (
- <section
-  className="
-    relative h-screen
-    w-full overflow-hidden
-    border-b border-white/10
-    bg-black md:pb-10
-  "
->
-  <div
-    className="
-      absolute inset-0
-      bg-contain bg-center bg-no-repeat
-      md:bg-cover md:bg-right
-      scale-105
-    "
-    style={{
-      backgroundImage: "url('/images/hero-bottles.png')",
-    }}
-  />
-
-  <div
-    className="
-      absolute inset-0
-      bg-gradient-to-r
-      from-black via-black/80 to-black/20
-    "
-  />
-
-  <div
-    className="
-      absolute left-[-10%] top-[15%]
-      h-80 w-80 rounded-full
-      bg-red-900/20 blur-3xl
-    "
-  />
-
-  <div
-    className="
-      relative z-10 flex
-      h-full items-center
-      px-6 md:px-12 lg:px-20
-    "
-  >
-    <div
-      className="
-        flex max-w-3xl
-        flex-col text-white
-      "
-    >
-      
-
-      <h1
-        className="
-          mb-6 flex flex-col
-          font-serif text-5xl
-          font-thin leading-tight
-          tracking-wide
-          md:text-7xl
-        "
-      >
-        <span className="drop-shadow-[0_5px_20px_rgba(0,0,0,0.7)]">
-          Crafted Spirits,
-        </span>
-
-        <span className="drop-shadow-[0_5px_20px_rgba(0,0,0,0.7)]">
-          Refined
-          <span className="ml-3 text-red-400/90">
-            Taste.
-          </span>
-        </span>
-      </h1>
-
-      <div className="mb-8 h-[1px] w-24 bg-white/20" />
-
-      <p
-        className="
-          mb-10 max-w-xl
-          text-sm leading-8
-          text-white/70
-          md:text-base
-        "
-      >
-        Premium distillery experience in the heart of
-        Virginia where ancient tradition meets modern
-        craftsmanship.
-      </p>
-
+    <section className="relative isolate min-h-[690px] w-full overflow-hidden bg-[#100e0d] text-white sm:min-h-[760px] lg:min-h-[min(850px,calc(100svh-88px))]">
       <div
-        className="
-          flex flex-col gap-5
-          md:flex-row md:gap-7
-        "
-      >
-       
-        <Link
-          href="/products"
-          className="
-            rounded-full
-            border border-red-800/70
-            bg-red-800/90 px-10
-            py-5 text-center
-            text-sm font-semibold
-            uppercase tracking-[0.25em]
-            text-white
-            shadow-[0_10px_30px_rgba(120,0,0,0.35)]
-            transition-all duration-500
-            hover:-translate-y-1
-            hover:border-white/20
-            hover:bg-white
-            hover:text-black
-            active:scale-95
-            md:w-70
-          "
-        >
-          Explore Spirits
-        </Link>
-      </div>
-    </div>
-  </div>
-
-  <div
-    className="
-      absolute bottom-0 left-0
-      h-32 w-full
-      bg-gradient-to-t from-black to-transparent
-    "
-  />
-</section>
-  );
-}
-
-
-export function ProductsHero() {
-  return (
-    <section
-      className="
-        relative h-screen w-full overflow-hidden
-        border-b border-white/10
-        bg-black
-      "
-    >
-      <div
-        className="
-          absolute inset-0
-          bg-contain bg-center bg-no-repeat
-          md:bg-cover md:bg-right
-          scale-105
-        "
-        style={{
-          backgroundImage: "url('/images/products/hero.png')",
-        }}
+        className="absolute inset-0 -z-20 bg-cover bg-[center_58%] md:bg-[center_52%]"
+        style={{ backgroundImage: "url('/images/hero-bottles.png')" }}
+        aria-hidden="true"
       />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(10,9,8,0.96)_0%,rgba(10,9,8,0.82)_42%,rgba(10,9,8,0.22)_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#100e0d]/90 via-transparent to-black/20" />
+      <div className="absolute -left-32 top-1/4 -z-10 h-80 w-80 rounded-full bg-[#7b2630]/20 blur-[110px]" />
 
-      <div
-        className="
-          absolute inset-0
-          bg-gradient-to-r
-          from-black via-black/80 to-black/20
-        "
-      />
-
-      <div
-        className="
-          absolute left-[-10%] top-[20%]
-          h-80 w-80 rounded-full
-          bg-red-900/20 blur-3xl
-        "
-      />
-
-      <div
-        className="
-          relative z-10 flex h-full
-          items-center justify-center
-          px-6 md:px-12
-        "
-      >
-        <div
-          className="
-            flex max-w-3xl flex-col
-            items-center justify-center
-            text-center text-white
-          "
-        >
-        
-
-          <h1
-            className="
-              mb-6 flex flex-col
-              font-serif text-5xl
-              font-thin leading-tight
-              tracking-wide
-              md:text-7xl
-            "
-          >
-            <span className="drop-shadow-[0_5px_20px_rgba(0,0,0,0.7)]">
-              Craft Spirits
-            </span>
-
-            <span
-              className="
-                text-red-400/90
-                drop-shadow-[0_5px_20px_rgba(120,0,0,0.6)]
-              "
-            >
-              Collections
-            </span>
-          </h1>
-
-          <div className="mb-8 h-[1px] w-24 bg-white/20" />
-
-          <p
-            className="
-              mb-8 max-w-xl
-              text-sm leading-8
-              tracking-[0.25em]
-              text-white/70
-              md:text-base
-            "
-          >
-            Small batch. Bold flavors. Rooted in tradition.
+      <div className="mx-auto flex min-h-[690px] max-w-[1600px] items-center px-6 py-24 sm:min-h-[760px] sm:px-10 lg:min-h-[min(850px,calc(100svh-88px))] lg:px-20">
+        <div className="max-w-3xl">
+          <p className="mb-7 flex items-center gap-4 text-[10px] font-semibold uppercase tracking-[0.38em] text-[#d7aaa0] sm:text-xs">
+            <span className="h-px w-10 bg-[#b66b65]" />
+            Small batch. Distinctive by nature.
           </p>
-
-      
-          <div className="flex flex-col md:flex-row md:gap-7">
+          <h1 className="font-serif text-[clamp(3.5rem,8vw,7.4rem)] font-normal leading-[0.98] tracking-[-0.045em] text-[#fbf7f0]">
+            Crafted with
+            <br />
+            <span className="italic text-[#d7aaa0]">character.</span>
+          </h1>
+          <p className="mt-8 max-w-xl text-sm leading-8 text-white/70 sm:text-base sm:leading-9">
+            Discover thoughtfully made spirits shaped by bold ideas, careful
+            craftsmanship, and a belief that the best moments are meant to be
+            shared.
+          </p>
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Link
-              href="#spirits"
-              className="
-                group relative overflow-hidden
-                rounded-full
-                border border-red-800/70
-                bg-red-800/90
-                px-10 py-5
-                text-sm font-semibold
-                uppercase tracking-[0.3em]
-                text-white
-                shadow-[0_10px_30px_rgba(120,0,0,0.35)]
-                transition-all duration-500
-                hover:-translate-y-1
-                hover:border-white/20
-                hover:bg-white
-                hover:text-black
-                active:scale-95
-              "
+              href="/products"
+              className="inline-flex min-h-14 items-center justify-center border border-[#9d4a4c] bg-[#762b32] px-9 text-[11px] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_12px_35px_rgba(80,20,28,0.3)] transition duration-300 hover:-translate-y-1 hover:border-[#d7aaa0] hover:bg-[#8b3941]"
             >
-              <span className="relative z-10">
-                Shop All
-              </span>
-
-              <div
-                className="
-                  absolute inset-0
-                  translate-y-full
-                  bg-white transition-transform
-                  duration-500
-                  group-hover:translate-y-0
-                "
-              />
+              Explore our spirits <span className="ml-5 text-lg">↗</span>
+            </Link>
+            <Link
+              href="/about"
+              className="inline-flex min-h-14 items-center justify-center border border-white/25 bg-black/15 px-9 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/90 backdrop-blur-sm transition duration-300 hover:border-white/70 hover:bg-white/10"
+            >
+              Discover our story
             </Link>
           </div>
         </div>
       </div>
-\
+
+      <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-white/10 px-6 py-5 text-[9px] uppercase tracking-[0.28em] text-white/45 sm:px-10 lg:px-20">
+        <span>Character distilled</span>
+        <span className="hidden sm:block">Crafted to be remembered</span>
+        <span>Virginia · USA</span>
+      </div>
+    </section>
+  );
+}
+
+export function ProductsHero() {
+  return (
+    <section className="relative isolate flex min-h-[540px] items-center justify-center overflow-hidden bg-[#100e0d] px-6 py-28 text-center text-white sm:min-h-[620px]">
       <div
-        className="
-          absolute bottom-0 left-0
-          h-32 w-full
-          bg-gradient-to-t from-black to-transparent
-        "
+        className="absolute inset-0 -z-20 bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/products/hero.png')" }}
+        aria-hidden="true"
       />
+      <div className="absolute inset-0 -z-10 bg-black/65" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
+      <div className="max-w-3xl">
+        <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.4em] text-[#d7aaa0] sm:text-xs">The collection</p>
+        <h1 className="font-serif text-5xl leading-[1.05] tracking-tight sm:text-7xl">
+          Spirits with <span className="italic text-[#d7aaa0]">character.</span>
+        </h1>
+        <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-white/70 sm:text-base">
+          Small-batch expressions, made with intention and crafted for the moments worth remembering.
+        </p>
+        <Link href="#spirits" className="mt-9 inline-flex min-h-14 items-center border border-[#a65b5e] bg-[#762b32] px-9 text-[11px] font-semibold uppercase tracking-[0.22em] transition hover:bg-[#8b3941]">
+          Explore the collection <span className="ml-5">↓</span>
+        </Link>
+      </div>
     </section>
   );
 }
