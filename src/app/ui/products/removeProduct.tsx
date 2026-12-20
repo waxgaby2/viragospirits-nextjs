@@ -24,7 +24,7 @@ luxuryToast.success("Item removed")}
      h-full lg:justify-center
      lg:items-center `}>
 <button type="button" aria-label="delete product from cart"
-className="cursor-pointer m-6 ml-0 mb-0"
+className="m-0 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#ead8d5] text-[#9a454b] transition hover:border-[#9a454b] hover:bg-[#9a454b] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a454b]"
 onClick={()=>handleRemove((product))}>
 <TrashIcon className={`w-6 h-6 lg:w-7 lg:h-7
  active:scale-95 text-red-500
