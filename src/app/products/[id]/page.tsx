@@ -32,10 +32,10 @@ export default async function ProductDetails({
   const product = await client.fetch(productBySlugQuery, {
     id,
   })
-console.log(product)
+
   if (!product) {
     return (
-    <div className="p-6 h-screen w-screen text-black flex justify-center items-center">
+    <div className="p-6 min-h-[60vh] w-full bg-[#f5f1eb] text-black flex justify-center items-center">
         <p>Product not found</p>
         
         </div>);
@@ -121,7 +121,7 @@ console.log(product)
               shadow-[0_30px_80px_rgba(0,0,0,0.18)]
               backdrop-blur-2xl
 
-              lg:h-[700px]`}
+              lg:h-[620px]`}
           >
             <div
               className={`absolute inset-0
@@ -148,7 +148,7 @@ console.log(product)
           className="relative flex flex-col justify-center"
         >
           <p
-            className="text-[10px]uppercase md:tracking-[0.5em] tracking-[0.2em] text-neutral-500"
+            className="text-[10px] uppercase md:tracking-[0.5em] tracking-[0.2em] text-neutral-500"
           >
             Virago Spirits Collection
           </p>
