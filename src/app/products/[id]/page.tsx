@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { productBySlugQuery } from "@/app/lib/queries";
 import {client} from "@/app/lib/sanity";
 import { oswald } from "@/app/ui/fonts";
@@ -12,13 +13,11 @@ export  async function generateMetadata({
 }) {
   const { id } = await params
 
-  const product = await client.fetch(productBySlugQuery, {
-    id,
-  })
-
+  const product = await client.fetch(productBySlugQuery, { id });
+  if (!product) return { title: "Spirit not found | Virago Spirits" };
   return {
     title: `${product.name} | Virago Spirits`,
-    description: product.shortDescription,
+    description: product.shortDescription ?? product.description,
   };
 }
 
@@ -132,14 +131,14 @@ export default async function ProductDetails({
                 group-hover:translate-x-[100%]`}
             />
 
-            <img
+            <Image
               src={urlFor(product.image).width(900).url()}
               alt={product.name}
-              className={`relative z-10
-                h-full w-full
-                object-contain
-                transition duration-700
-                group-hover:scale-[1.04]`}
+              width={900}
+              height={1100}
+              priority
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="relative z-10 h-full w-full object-contain transition duration-700 group-hover:scale-[1.04]"
             />
           </div>
         </div>
