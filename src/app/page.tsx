@@ -12,7 +12,7 @@ import { Suspense } from "react";
 import SpiritsLoading from "./ui/ourSpiritsSkeleton";
 export default function Home() {
   return (
-    <div className="flex flex-col bg-white text-white">
+    <div className="flex flex-col bg-[#f7f4ef] text-[#211b18]">
      <Header />
      <Hero />
      <AfterHero />
