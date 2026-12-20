@@ -1,36 +1,17 @@
 export default function SpiritsLoading() {
   return (
-    <section className="w-full px-5 py-20 lg:px-20">
-      <div className="flex gap-6 overflow-hidden">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div
-            key={i}
-            className="
-              min-w-[280px]
-              rounded-[2rem]
-              border border-black/5
-              bg-white/60
-              p-6
-              animate-pulse
-              lg:w-[30%]
-            "
-          >
-            <div className="h-[320px] rounded-[1.5rem] bg-neutral-200" />
-
-            <div className="mt-8 h-6 w-40 rounded bg-neutral-200" />
-
-            <div className="mt-4 h-[1px] w-14 bg-neutral-200" />
-
-            <div className="mt-5 space-y-3">
-              <div className="h-4 w-full rounded bg-neutral-200" />
-              <div className="h-4 w-5/6 rounded bg-neutral-200" />
-              <div className="h-4 w-4/6 rounded bg-neutral-200" />
-            </div>
-
-            <div className="mt-8 h-4 w-32 rounded bg-neutral-200" />
+    <section className="w-full bg-[#f7f3ed] px-5 py-20 sm:px-8 lg:px-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div key={index} className="animate-pulse border border-[#e3dacf] bg-[#fcfaf7] p-4 sm:p-6">
+            <div className="h-64 bg-[#eee7df] sm:h-80" />
+            <div className="mt-7 h-3 w-24 rounded bg-[#e5dcd2]" />
+            <div className="mt-3 h-7 w-3/4 rounded bg-[#e5dcd2]" />
+            <div className="mt-5 h-4 w-full rounded bg-[#e5dcd2]" />
+            <div className="mt-3 h-4 w-2/3 rounded bg-[#e5dcd2]" />
           </div>
         ))}
       </div>
     </section>
-  )
+  );
 }
