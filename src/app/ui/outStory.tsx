@@ -1,157 +1,49 @@
-'use client'
+"use client";
+
 import Image from "next/image";
-import { workSans } from "./fonts";
 import Link from "next/link";
+import { workSans } from "./fonts";
 
+export function Story() {
+  return (
+    <section className="relative isolate overflow-hidden bg-[#171412] px-6 py-24 text-[#f7f2eb] sm:py-28 lg:px-12">
+      <div className="absolute -left-32 top-10 -z-10 h-96 w-96 rounded-full bg-[#762b32]/20 blur-[110px]" />
+      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-24">
+        <div>
+          <p className="flex items-center gap-4 text-[10px] font-semibold uppercase tracking-[0.38em] text-[#c18c83]">
+            <span className="h-px w-9 bg-[#a85a5c]" /> Our story
+          </p>
+          <h2 className="mt-7 font-serif text-5xl leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">
+            Strength of spirit.
+            <br />
+            <span className="italic text-[#c18c83]">Made tangible.</span>
+          </h2>
+          <div className="my-8 h-px w-16 bg-white/20" />
+          <p className={`max-w-xl text-sm leading-8 text-white/65 sm:text-base sm:leading-9 ${workSans.className}`}>
+            Virago is inspired by a spirit of strength, courage, determination,
+            and vision. We bring those qualities into everything we do and
+            everything we make — celebrating individuality, resilience, and
+            the confidence to pursue what matters.
+          </p>
+          <Link href="/about" className="mt-9 inline-flex min-h-13 items-center border border-[#9d4a4c] px-7 text-[10px] font-semibold uppercase tracking-[0.22em] text-white transition duration-300 hover:bg-[#762b32]">
+            Get to know Virago <span className="ml-5 text-base">↗</span>
+          </Link>
+        </div>
 
-export function Story(){
-    return (<section
-  className={`
-    relative flex 
-    flex-col justify-center
-    overflow-hidden
-    bg-gradient-to-br
-    from-neutral-800 via-neutral-900 to-neutral-950
-    px-6 py-20
-    text-white/80
-    [clip-path:polygon(0_0,100%_0,100%_92%,0_100%)]
-    lg:flex-row lg:items-center
-    lg:justify-between lg:px-25
-  `}
->
-  <div
-    className={`
-      absolute left-[-10%] top-[10%]
-      h-80 w-80 rounded-full
-      bg-red-900/20 blur-3xl
-    `}
-  />
-
-  <div
-    className={`
-      relative z-10
-      lg:w-[40%]
-    `}
-  >
-    <p
-      className={`mb-5 text-[11px] uppercase tracking-[0.45em] text-white/40`}
-    >
-      OUR STORY
-    </p>
-
-    <h2
-      className={`
-        font-serif text-5xl leading-tight tracking-wide text-white lg:text-6xl
-      `}
-    >
-      Who We Are
-    </h2>
-
-    <div className={`mt-6 h-[1px] w-24 bg-white/20`} />
-
-    <div
-      className={`
-        relative mt-10 overflow-hidden
-        rounded-[2rem]
-        border border-white/10
-        bg-white/5 p-4
-        shadow-[0_20px_50px_rgba(0,0,0,0.45)]
-        backdrop-blur-md
-        lg:hidden
-      `}
-    >
-      <Image
-        src="/images/founders.webp"
-        alt="founders picture"
-        width={350}
-        height={200}
-        className={`
-          h-auto w-full
-          rounded-[1.5rem]
-          object-cover
-        `}
-      />
-    </div>
-
-    <p
-      className={`
-        mt-10 text-sm
-        leading-8 text-white/70
-        lg:text-base lg:leading-loose
-        ${workSans.className}
-      `}
-    >
-      Virago Spirits is all about character.
-      Inspired by the Virago, a heroic woman of
-      great strength, courage, determination, and
-      vision, we work to infuse those very
-      characteristics — the spirit of Virago —
-      into everything we do and all that we make.
-      Whether pursuing the impossible or
-      celebrating life’s victories, Virago Spirits
-      honors those who embody resilience,
-      individuality, and fearless ambition.
-    </p>
-
-    <Link
-      href="/about"
-      className={`
-        group mt-10 inline-flex
-        items-center justify-center
-        overflow-hidden rounded-full
-        border border-red-800/70
-        bg-red-800/90 px-10
-        py-5 text-sm font-semibold
-        uppercase tracking-[0.25em]
-        text-white shadow-[0_10px_30px_rgba(120,0,0,0.35)]
-        transition-all duration-500
-        hover:-translate-y-1
-        hover:border-white/20
-        hover:bg-white
-        hover:text-black
-        active:scale-95
-      `}
-    >
-      Learn Our Story
-    </Link>
-  </div>
-
-  <div
-    className={`
-      relative z-10 hidden
-      items-center justify-center
-      lg:flex lg:w-[52%]
-    `}
-  >
-    <div
-      className={`
-        relative overflow-hidden
-        rounded-[2.5rem]
-        border border-white/10
-        bg-white/5 p-5
-        shadow-[0_25px_60px_rgba(0,0,0,0.5)]
-        backdrop-blur-md
-      `}
-    >
-      <div
-        className={`
-          absolute inset-0 opacity-30
-          bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_70%)]
-        `}
-      />
-
-      <Image
-        src="/images/founders.webp"
-        alt="founders picture"
-        width={600}
-        height={300}
-        className={`
-          relative z-10 h-auto
-          w-full rounded-[2rem]
-          object-cover
-        `}
-      />
-    </div>
-  </div>
-</section>)
+        <div className="relative mx-auto w-full max-w-2xl">
+          <div className="absolute -bottom-5 -left-5 h-2/3 w-2/3 border border-[#b77b70]/50" />
+          <div className="relative overflow-hidden bg-[#29221e] p-3 sm:p-4">
+            <Image
+              src="/images/founders.webp"
+              alt="The people and story behind Virago Spirits"
+              width={900}
+              height={650}
+              className="relative z-10 aspect-[5/4] w-full object-cover transition duration-700 hover:scale-[1.02]"
+            />
+          </div>
+          <p className="mt-5 text-right text-[9px] uppercase tracking-[0.3em] text-white/40">The people behind the spirit</p>
+        </div>
+      </div>
+    </section>
+  );
 }
