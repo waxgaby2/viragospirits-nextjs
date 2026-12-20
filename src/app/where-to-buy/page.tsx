@@ -2,8 +2,8 @@ import Link from "next/link"
 import Image from "next/image"
 export default function Page(){
     return(
-        <section className="w-full bg-[#f7f3ee] text-neutral-900 px-6 py-24">
-  <div className="mx-auto max-w-6xl space-y-16">
+        <section className="w-full min-w-0 bg-[#f5f1eb] px-5 py-16 text-neutral-900 sm:px-8 sm:py-24">
+  <div className="mx-auto w-full max-w-7xl space-y-12 sm:space-y-16">
 
     <div className="grid md:grid-cols-2 gap-12 items-center">
 
@@ -50,7 +50,7 @@ export default function Page(){
         <div className="aspect-[4/5] rounded-3xl overflow-hidden border border-neutral-200 shadow-xl relative">
 
           <img
-            src="images/tasting-room-2.jpg"
+            src="/images/tasting-room-2.jpg"
             alt="Virago Spirits tasting room"
             className="absolute inset-0 w-full h-full object-cover"
           />
@@ -79,7 +79,7 @@ export default function Page(){
 
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-      <div className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm">
+      <div className="p-6 rounded-2xl bg-[#fcfaf7] border border-[#e4dbd0] shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
         <p className="uppercase tracking-[0.2em] text-xs text-neutral-500 mb-3">
           Online Ordering
         </p>
@@ -128,7 +128,7 @@ export default function Page(){
 
     <div className="grid md:grid-cols-2 gap-6">
 
-      <div className="p-8 rounded-3xl bg-white border border-neutral-200 shadow-sm space-y-6">
+      <div className="p-8 rounded-3xl bg-[#fcfaf7] border border-[#e4dbd0] shadow-sm space-y-6">
 
         <div>
           <p className="uppercase tracking-[0.2em] text-xs text-neutral-500 mb-2">
