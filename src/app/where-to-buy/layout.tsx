@@ -1,32 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "../globals.css";
-import { inter } from '@/app/ui/fonts';
+import { inter } from "@/app/ui/fonts";
 import { Footer } from "../ui/footer";
 import { Header } from "../ui/header";
-import { StayInLoop } from "../ui/newsletter";
-
-
 
 export const metadata: Metadata = {
-  title: "Where To Buy | Virago Spirits",
-  description:"Find out where to buy our spirits at your own comfort with ease."};
-export const viewport = {
-  width: "device-width",
-  initialScale: 1,
-}; 
+  title: "Where to Buy",
+  description: "Find Virago Spirits online, at the tasting room, and through selected retailers.",
+};
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function PageLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <>
-           <Header />
-      <div className={`min-h-full bg-[#f7f3ee] text-neutral-900 ${inter.className}`}>{children}</div>
-
-           <Footer />
-</>
-      
+    <div className={`min-h-screen w-full min-w-0 overflow-x-clip bg-[#f5f1eb] text-[#211b18] ${inter.className}`}>
+      <Header />
+      <main className="w-full min-w-0">{children}</main>
+      <Footer />
+    </div>
   );
 }
