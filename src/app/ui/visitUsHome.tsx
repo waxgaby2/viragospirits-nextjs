@@ -9,7 +9,7 @@ export function VisitUs(){
 return (
 <section
   className="
-    relative mx-auto w-[95%] max-w-7xl overflow-hidden
+    relative mx-auto w-[calc(100%-2rem)] max-w-7xl overflow-hidden
     rounded-[2.5rem] border border-white/10
     mt-10
     bg-gradient-to-br from-neutral-900 via-black to-neutral-950
@@ -70,7 +70,7 @@ return (
       </p>
     </div>
 
-    <div className="relative hidden w-100% lg:block">
+    <div className="relative hidden min-h-[600px] w-full lg:block">
       
       <div className="absolute right-0 top-10  w-full">
         <Image
@@ -147,7 +147,7 @@ return (
       "
     >
       <MapPinIcon
-        className="animate-bounce
+        className="
           h-12 w-12 text-red-400
           transition duration-500 group-hover:scale-110
           lg:h-16 lg:w-16
@@ -170,7 +170,7 @@ return (
       "
     >
       <CalendarDaysIcon
-        className=" animate-bounce
+        className="
           h-12 w-12 text-red-400
           transition duration-500 group-hover:scale-110
           lg:h-16 lg:w-16
