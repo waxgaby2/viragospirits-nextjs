@@ -1,235 +1,42 @@
-
-import Image from "next/image"
-import Link from "next/link"
-import { ArrowLongRightIcon } from '@heroicons/react/24/outline';
-import { inter } from "./fonts"
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLongRightIcon } from "@heroicons/react/24/outline";
+import { inter } from "./fonts";
 import { productsQuery } from "../lib/queries";
-import {client} from "../lib/sanity";
+import { client } from "../lib/sanity";
 import { urlFor } from "../lib/image";
 
-export async function OurSpirits(){
+export async function OurSpirits() {
+  const products = await client.fetch(productsQuery);
+  const featured = (products ?? []).filter((product: any) => product.inStock).slice(0, 3);
 
-    const products = await client.fetch(productsQuery)
+  return (
+    <section className="relative mt-0 w-full overflow-hidden bg-[#f7f3ed] px-5 pb-20 pt-20 text-[#211b18] sm:px-8 lg:pb-28 lg:pt-28">
+      <div className="pointer-events-none absolute right-[-8%] top-[10%] h-80 w-80 rounded-full bg-[#8a4247]/10 blur-3xl" />
+      <div className="relative z-10 mx-auto max-w-7xl text-center">
+        <p className="mb-5 text-[10px] font-semibold uppercase tracking-[.38em] text-[#956c65]">The collection</p>
+        <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl lg:text-7xl">Made with care.<br /><span className="italic text-[#87464b]">Enjoyed together.</span></h2>
+        <p className={`mx-auto mt-7 max-w-2xl text-sm leading-8 text-[#71665e] sm:text-base ${inter.className}`}>Explore our collection of crafted spirits, each with its own unique flavor, character, and story.</p>
+      </div>
 
-
-return (<section
-  className="
-    relative w-full overflow-hidden
-    bg-gradient-to-br
-    from-white/80 via-white/75 to-white/70
-    pb-24 pt-20 mt-10
-    text-black
-    backdrop-blur-md
-  "
->
-  <div
-    className="
-      absolute right-[-10%] top-[10%]
-      h-80 w-80 rounded-full
-      bg-red-900/10 blur-3xl
-    "
-  />
-
-  <div className="relative z-10">
-   
-    <h2
-      className="
-        mb-5 text-center
-        font-serif text-sm
-         uppercase
-        tracking-[0.35em]
-        text-black/70
-      "
-    >
-      Our Spirits
-    </h2>
-
-    <div className="flex flex-col items-center">
-      <p
-        className="
-          font-serif text-4xl
-          leading-tight tracking-wide
-          text-black lg:text-7xl
-        "
-      >
-        Made With Love.
-      </p>
-
-      <p
-        className="
-          font-serif text-4xl
-          leading-tight tracking-wide
-          text-black lg:text-7xl
-        "
-      >
-        Enjoyed Together.
-      </p>
-    </div>
-    <div className="mx-auto mt-8 h-[1px] w-24 bg-black/10" />
-
-    <p
-      className={`
-        mx-auto mt-8 max-w-2xl
-        px-4 text-center
-        text-sm leading-8
-        text-black/60 lg:text-lg
-        ${inter.className}
-      `}
-    >
-      Explore our collection of crafted spirits,
-      each with its own unique flavor, character,
-      and story.
-    </p>
-  </div>
-
-  <div
-    className={`
-      relative z-10 mt-16
-      flex w-full gap-6
-      overflow-x-auto px-5
-      scroll-smooth pb-5
-      lg:justify-between lg:px-20
-      ${inter.className}
-    `}
-  >
-    {products.map((product: any, i: number) => {
-      if (!product.inStock) {
-        return;
-      }
-
-      if (i > 3) {
-        return;
-      }
-
-      return (
-        <div
-          key={product._id}
-          className="
-            group min-w-[280px]
-            flex flex-col
-            justify-between rounded-[2rem]
-            border border-black/5
-            bg-white/60 p-6
-            shadow-[0_15px_40px_rgba(0,0,0,0.08)]
-            backdrop-blur-md
-            transition-all duration-500
-            hover:-translate-y-3
-            hover:bg-white/80
-            hover:shadow-[0_25px_50px_rgba(0,0,0,0.12)]
-            lg:min-w-0 lg:w-[30%]
-          "
-        >
-          <div
-            className="
-              relative flex h-[150px]
-md:h-[320px]
-              items-end justify-center
-              overflow-hidden rounded-[1.5rem]
-              bg-gradient-to-br
-              from-neutral-100 to-white
-              p-6
-            "
-          >
-            <div
-              className="
-                absolute inset-0 opacity-0
-                transition duration-700
-                group-hover:opacity-100
-                bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.7),transparent_70%)]
-              "
-            />
-
-            <Image
-              src={urlFor(product.image).width(600).url()}
-              width={200}
-              height={600}
-              alt={product.name}
-              className="
-                relative z-10 h-30
-                w-auto object-cover
-                transition duration-700
-                group-hover:scale-105
-                md:h-72
-              "
-            />
-          </div>
-
-          <div className="mt-8 flex flex-1 flex-col">
-            <h3
-              className="
-                text-xl font-bold
-                uppercase tracking-wide
-                text-black/90
-              "
-            >
-              {product.name}
-            </h3>
-
-            <div className="mt-4 h-[1px] w-14 bg-black/10" />
-
-            <p
-              className="
-                mt-5 text-sm
-                leading-7 text-black/60
-                lg:text-base
-              "
-            >
-              {product.description.length > 90
-                ? product.description.slice(0, 89) +
-                  "..."
-                : product.description}
-            </p>
-
-            <Link
-              href={`/products/${product.slug}`}
-              className="
-                group/link mt-8 flex
-                items-center text-sm
-                font-semibold uppercase
-                tracking-[0.2em]
-                text-red-800/90
-                transition duration-300
-                hover:text-black
-              "
-            >
-              Learn More
-
-              <ArrowLongRightIcon
-                className="
-                  ml-3 h-5 w-5
-                  transition-transform
-                  duration-300
-                  group-hover/link:translate-x-2
-                "
-              />
+      <div className={`relative z-10 mx-auto mt-14 grid w-full max-w-7xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 ${inter.className}`}>
+        {featured.map((product: any) => (
+          <article key={product._id} className="group flex min-w-0 flex-col border border-[#e4dbd0] bg-[#fcfaf7] p-4 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(35,24,20,.1)] sm:p-6">
+            <Link href={`/products/${product.slug?.current ?? product.slug}`} className="block">
+              <div className="relative flex h-64 items-center justify-center overflow-hidden bg-[#f0ebe4] p-6 sm:h-80">
+                {product.image && <Image src={urlFor(product.image).width(700).url()} width={280} height={600} alt={product.name} className="relative z-10 h-full w-auto object-contain transition duration-500 group-hover:scale-[1.04]" />}
+              </div>
+              <div className="px-2 pb-2 pt-6">
+                <p className="text-[9px] font-semibold uppercase tracking-[.25em] text-[#9a7770]">Virago spirits</p>
+                <h3 className="mt-2 font-serif text-2xl text-[#211b18]">{product.name}</h3>
+                <p className="mt-3 line-clamp-3 text-sm leading-7 text-[#71665e]">{product.description ?? product.shortDescription ?? "Discover this expression from the Virago collection."}</p>
+                <span className="mt-6 inline-flex items-center text-[10px] font-semibold uppercase tracking-[.2em] text-[#79383f]">Discover this spirit <ArrowLongRightIcon className="ml-3 h-5 w-5 transition-transform group-hover:translate-x-2" /></span>
+              </div>
             </Link>
-          </div>
-        </div>
-      );
-    })}
-  </div>
-
-  
-  <div className="relative z-10 mt-16 flex justify-center">
-    <Link
-      href="/products"
-      className="
-        rounded-full border
-        border-red-800/70
-        bg-red-800/90 px-12
-        py-5 text-center
-        text-sm font-semibold
-        uppercase tracking-[0.3em]
-        text-white
-        shadow-[0_10px_30px_rgba(120,0,0,0.25)]
-        transition-all duration-500
-        hover:-translate-y-1
-        hover:bg-black
-        active:scale-95
-      "
-    >
-      View All Spirits
-    </Link>
-  </div>
-</section>)
+          </article>
+        ))}
+      </div>
+      <div className="relative z-10 mt-14 flex justify-center"><Link href="/products" className="inline-flex min-h-14 items-center justify-center bg-[#71343a] px-9 text-[10px] font-semibold uppercase tracking-[.22em] text-white transition hover:bg-[#87434a]">View all spirits <span className="ml-4">↗</span></Link></div>
+    </section>
+  );
 }
