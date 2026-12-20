@@ -44,7 +44,7 @@ export function NavBar() {
         type="button"
         aria-label="Toggle Nav Menu"
         onClick={handleToggle}
-        className="sticky right-4 top-2 z-[80] text-white/80 lg:hidden"
+        className="relative z-[80] text-white/80 xl:hidden"
       >
         {isOpen ? (
           <XMarkIcon className="h-7 w-7 text-white/80" />
@@ -58,7 +58,7 @@ export function NavBar() {
           onClick={handleToggle}
           className={`fixed inset-0 z-[78]
           bg-black/50 backdrop-blur-sm
-          transition-all duration-300 lg:hidden`}
+          transition-all duration-300 xl:hidden`}
         />
       )}
 
@@ -73,7 +73,7 @@ export function NavBar() {
         px-6 pt-24 text-white/80
         shadow-[-10px_0_30px_rgba(0,0,0,0.6)]
         transition-all duration-500 ease-in-out
-        lg:hidden ${oswald.className}
+        xl:hidden ${oswald.className}
         ${isOpen ? "right-0" : "right-[-500px]"}`}
       >
         {links.map((nav, i) => {
