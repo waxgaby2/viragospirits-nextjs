@@ -98,7 +98,7 @@ export default function Page(){
         </div>
       </div>
 
-      <div className="group w-[90%] md:w-150 lg:w-full overflow-hidden rounded-[2rem] bg-white shadow-xl transition duration-500 hover:-translate-y-2">
+      <div className="group w-full overflow-hidden rounded-[2rem] bg-white shadow-xl transition duration-500 hover:-translate-y-2">
         <div className="overflow-hidden">
           <Image
             src="/images/founders/vicki.webp"
@@ -138,7 +138,7 @@ export default function Page(){
         </div>
       </div>
 
-      <div className="group w-[90%] md:w-150 lg:w-full overflow-hidden rounded-[2rem] bg-white shadow-xl transition duration-500 hover:-translate-y-2">
+      <div className="group w-full overflow-hidden rounded-[2rem] bg-white shadow-xl transition duration-500 hover:-translate-y-2">
         <div className="overflow-hidden">
           <Image
             src="/images/founders/brad.webp"
