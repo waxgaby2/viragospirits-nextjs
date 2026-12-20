@@ -1,7 +1,7 @@
 export default function Page(){
     return(
-        <section className="w-full bg-[#f7f3ee] text-neutral-900 px-6 py-24">
-  <div className="mx-auto max-w-6xl space-y-16">
+        <section className="w-full min-w-0 bg-[#f5f1eb] px-5 py-16 text-neutral-900 sm:px-8 sm:py-24">
+  <div className="mx-auto w-full max-w-7xl space-y-12 sm:space-y-16">
 
     <div className="grid md:grid-cols-2 gap-12 items-center">
 
@@ -46,7 +46,7 @@ export default function Page(){
     
       <div className="relative">
 
-        <div className="aspect-[4/5] rounded-3xl overflow-hidden border border-neutral-200 shadow-xl relative">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-neutral-200 shadow-xl">
 
        <iframe
   src="https://www.google.com/maps?q=1727+Rhoadmiller+St,+Richmond,+VA+23220&output=embed"
@@ -55,7 +55,7 @@ export default function Page(){
   referrerPolicy="no-referrer-when-downgrade"
 />
 
-          <div className="absolute bottom-6 left-6 right-6 text-neutral-800 space-y-2">
+          <div className="absolute bottom-5 left-5 right-5 space-y-2 rounded-xl bg-white/90 p-5 text-neutral-800 shadow-xl backdrop-blur">
 
             <p className="uppercase tracking-[0.2em] text-xs ">
               Richmond, Virginia
@@ -75,7 +75,7 @@ export default function Page(){
     </div>
     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-      <div className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm">
+      <div className="p-6 rounded-2xl border border-[#e4dbd0] bg-[#fcfaf7] p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
         <p className="uppercase tracking-[0.2em] text-xs text-neutral-500 mb-3">
           Address
         </p>
@@ -121,7 +121,7 @@ export default function Page(){
 
     </div>
 
-    <div className="rounded-3xl bg-white border border-neutral-200 shadow-sm p-8 md:p-10">
+    <div className="rounded-3xl border border-[#e4dbd0] bg-[#fcfaf7] p-6 shadow-sm sm:p-8 md:p-10">
 
       <div className=" space-y-8">
 
