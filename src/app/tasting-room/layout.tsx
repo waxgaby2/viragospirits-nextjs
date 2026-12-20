@@ -1,32 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "../globals.css";
-import { inter } from '@/app/ui/fonts';
+import { inter } from "@/app/ui/fonts";
 import { Footer } from "../ui/footer";
 import { Header } from "../ui/header";
-import { StayInLoop } from "../ui/newsletter";
-
-
 
 export const metadata: Metadata = {
-  title: "Virago Tasting Room",
-  description:"Step into our Tasting Room and discover a space that blends modern craft with timeless character. Our cocktail bar showcases seasonally inspired creations served in elegant vintage glassware, highlighting the artistry of our rums, gins, brandies, and liqueurs."};
-export const viewport = {
-  width: "device-width",
-  initialScale: 1,
-}; 
+  title: "Tasting Room",
+  description: "Discover handcrafted cocktails, small-batch spirits, and tasting experiences at Virago Spirits.",
+};
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function PageLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <>
-           <Header />
-      <div className={`min-h-full bg-[#f7f3ee] text-neutral-900  ${inter.className}`}>{children}</div>
-
-           <Footer />
-</>
-      
+    <div className={`min-h-screen w-full min-w-0 overflow-x-clip bg-[#f5f1eb] text-[#211b18] ${inter.className}`}>
+      <Header />
+      <main className="w-full min-w-0">{children}</main>
+      <Footer />
+    </div>
   );
 }
