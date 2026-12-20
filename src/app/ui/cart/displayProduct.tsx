@@ -68,11 +68,15 @@ if(loading && products.length===0){
 
 
 
-if(!cart || cart?.length<1){
-     return (
-        <div className="flex text-black justify-center items-center w-full h-screen">
- <p>Cart is empty</p>
-    </div>) 
+if (!cart || cart.length < 1) {
+  return (
+    <section className={`${inter.className} flex min-h-[65vh] w-full flex-col items-center justify-center bg-[#f5f1eb] px-6 py-24 text-center text-[#211b18]`}>
+      <p className="text-[10px] font-semibold uppercase tracking-[.35em] text-[#956c65]">Your collection</p>
+      <h1 className={`mt-5 font-serif text-5xl sm:text-6xl ${oswald.className}`}>Your cart is empty.</h1>
+      <p className="mt-5 max-w-md text-sm leading-7 text-[#71665e]">There are no bottles in your cart just yet. Explore the collection and find a spirit worth sharing.</p>
+      <Link href="/products" className="mt-8 inline-flex min-h-14 items-center justify-center bg-[#71343a] px-8 text-[10px] font-semibold uppercase tracking-[.2em] text-white transition hover:bg-[#87434a]">Explore our spirits <span className="ml-4">↗</span></Link>
+    </section>
+  );
 }
 
 
