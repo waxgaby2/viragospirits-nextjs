@@ -1,33 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "../globals.css";
-import { inter } from '@/app/ui/fonts';
+import { inter } from "@/app/ui/fonts";
 import { Footer } from "../ui/footer";
 import { Header } from "../ui/header";
-import { StayInLoop } from "../ui/newsletter";
-
-
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Virago Spirits is all about character. Inspired by the Virago, a heroic woman of great strength, courage, determination, and vision, we work to infuse those very characteristics - the spirit of Virago - into everything we do and all that we make. Whether to pursue the impossible or celebrate life's victories, Virago Spirits promotes strength of character and honors those who personify the Spirit of Virago.",
+  description: "Virago Spirits is all about character — strength, courage, determination, and vision.",
 };
-export const viewport = {
-  width: "device-width",
-  initialScale: 1,
-}; 
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function PageLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <>
-           <Header />
-      <div className={`min-h-full bg-[#f7f3ee] text-neutral-900 ${inter.className}`}>{children}</div>
-
-           <Footer />
-</>
-      
+    <div className={`min-h-screen w-full min-w-0 overflow-x-clip bg-[#f5f1eb] text-[#211b18] ${inter.className}`}>
+      <Header />
+      <main className="w-full min-w-0">{children}</main>
+      <Footer />
+    </div>
   );
 }
