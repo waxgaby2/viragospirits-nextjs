@@ -3,8 +3,8 @@ import Image from "next/image";
 export default function Page() {
   return (
     <>
-     <section className="w-full bg-[#f7f3ee] text-neutral-900 px-6 py-24">
-  <div className="mx-auto max-w-6xl grid md:grid-cols-2 gap-12 items-center">
+     <section className="w-full min-w-0 bg-[#f5f1eb] px-5 py-16 text-neutral-900 sm:px-8 sm:py-24">
+  <div className="mx-auto w-full max-w-7xl grid md:grid-cols-2 gap-12 items-center">
 
     <div className="space-y-6">
 
@@ -88,8 +88,8 @@ export default function Page() {
 
   </div>
 </section>
-      <section className="w-full bg-[#f7f3ee] text-neutral-900 px-6 py-20">
-        <div className="mx-auto max-w-5xl space-y-10">
+      <section className="w-full min-w-0 bg-[#f5f1eb] px-5 py-16 text-neutral-900 sm:px-8 sm:py-20">
+        <div className="mx-auto w-full max-w-6xl space-y-10">
 
           <div className="space-y-3">
             <h2 className="text-3xl md:text-5xl font-semibold tracking-tight">
@@ -104,7 +104,7 @@ export default function Page() {
 
           <div className="grid md:grid-cols-3 gap-6">
 
-            <div className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm">
+            <div className="p-6 rounded-2xl bg-[#fcfaf7] border border-[#e4dbd0] shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
               <h3 className="text-lg font-medium mb-2">Craft Cocktails</h3>
               <p className="text-neutral-600 text-sm leading-relaxed">
                 Seasonal, ingredient-driven cocktails built around house spirits and creative infusions.
@@ -137,7 +137,7 @@ export default function Page() {
   
   <div className="space-y-3">
 
-    <div className="flex justify-between items-center py-3 px-4 rounded-xl bg-white border border-neutral-200 shadow-sm hover:shadow-md transition">
+    <div className="flex justify-between items-center py-3 px-4 rounded-xl bg-[#fcfaf7] border border-[#e4dbd0] shadow-sm hover:shadow-md transition">
       <span className="text-sm font-medium text-neutral-800">Thursday</span>
       <span className="text-sm text-neutral-600">4:00 PM – 9:30 PM</span>
     </div>
@@ -161,7 +161,7 @@ export default function Page() {
       </section>
 
       <section className="w-full bg-[#f7f3ee] text-neutral-900 px-6 py-20">
-        <div className="mx-auto max-w-6xl space-y-12">
+        <div className="mx-auto w-full max-w-7xl space-y-12">
 
           <div className="space-y-2">
             <h2 className="text-3xl md:text-5xl font-semibold">
@@ -180,7 +180,7 @@ export default function Page() {
             <div className="grid md:grid-cols-2 gap-6">
 
 
-  <div className="p-5 rounded-xl bg-white border border-neutral-200 shadow-sm">
+  <div className="p-6 rounded-2xl bg-[#fcfaf7] border border-[#e4dbd0] shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
     <h4 className="font-medium">Thyme After Thyme — $15.00</h4>
     <p className="text-neutral-600 text-sm">
       Olive oil and lemon peel washed modern gin, Cynar, strawberry thyme syrup, grapefruit bitters, orange essential oil.
