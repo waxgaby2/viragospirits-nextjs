@@ -1,25 +1,24 @@
-'use client'
-import { useAppContext } from "../context/userContext"
-import { ShoppingCartIcon } from "@heroicons/react/24/outline"
+"use client";
+
+import { useAppContext } from "../context/userContext";
+import { ShoppingBagIcon } from "@heroicons/react/24/outline";
 import { CartMenu } from "./cart/displayProduct";
 import { useState } from "react";
 
-export function CartCounter(){
-    const {cart}=useAppContext();
-    const totalItems =cart === null? '': cart.reduce((sum, item) => sum + item.quantity, 0);
-const [open,setOpen]=useState<boolean>(false)
-    return (<div className={`relative`}>
-<button type="button" 
-aria-label="open cart menu"
-onClick={()=>setOpen(prev=>!prev)}>
-<ShoppingCartIcon className="text-white/80 w-6 h-6" />
-{cart?.length!==0 &&<div className={`bg-red-800/90 text-white/80
-font-bold min-w-4 min-h-4
-text-[10px]  absolute top-[-6px] right-0
-    flex justify-center items-center rounded-[100%]`}>
-        <p>{totalItems}</p>
-       </div>}
-</button>
-<CartMenu open={open} setOpen={setOpen} />
-    </div>)
+export function CartCounter() {
+  const { cart } = useAppContext();
+  const totalItems = cart === null ? "" : cart.reduce((sum, item) => sum + item.quantity, 0);
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="relative">
+      <button type="button" aria-label={`Open shopping bag, ${totalItems || 0} items`} aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:border-[#c18b80] hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d5a69a]">
+        <ShoppingBagIcon className="h-5 w-5" />
+        {Boolean(totalItems) && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#8a4148] px-1 text-[10px] font-semibold text-white">{totalItems}</span>}
+      </button>
+      <CartMenu open={open} setOpen={setOpen} />
+    </div>
+  );
 }
