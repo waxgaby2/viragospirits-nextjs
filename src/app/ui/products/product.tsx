@@ -1,23 +1,18 @@
-
 import { ProductCard } from "./productCard";
 import { productsQuery } from "@/app/lib/queries";
-import {client} from "@/app/lib/sanity";
+import { client } from "@/app/lib/sanity";
 
-export async function Product(){
-   const products = await client.fetch(productsQuery)
+export async function Product() {
+  const products = await client.fetch(productsQuery);
+  const availableProducts = (products ?? []).filter((product: any) => product.inStock !== false);
 
+  if (availableProducts.length === 0) {
+    return <p className="py-20 text-center text-sm text-[#71665e]">Our collection is being updated. Please check back soon.</p>;
+  }
 
-    return (
-        <div className={` flex flex-col
-         flex-wrap py-10 md:grid md:grid-cols-2 lg:grid-cols-3 gap-10
-         px-3 md:px-6`}>  
-{products.map((p: any,i:number)=>{
-    if(p.inStock===false){
-return;}
-    return(
-      <ProductCard key={p._id} product={p} />
-    )
-})}
-        </div>
-    )
+  return (
+    <div className="grid w-full min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {availableProducts.map((product: any) => <ProductCard key={product._id} product={product} />)}
+    </div>
+  );
 }
