@@ -1,8 +1,8 @@
 import Image from "next/image"
 export default function Page(){
-return (<section className="bg-[#f5f1ea] text-neutral-900">
+return (<section className="w-full min-w-0 overflow-hidden bg-[#f5f1eb] text-neutral-900">
  
-  <div className="relative h-[70vh] overflow-hidden">
+  <div className="relative flex min-h-[560px] w-full items-center overflow-hidden sm:min-h-[640px]">
     <img
       src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1600&auto=format&fit=crop"
       alt="Distillery"
@@ -11,7 +11,7 @@ return (<section className="bg-[#f5f1ea] text-neutral-900">
 
     <div className="absolute inset-0 bg-black/50"></div>
 
-    <div className="relative z-10 flex h-full items-center justify-center px-6 text-center">
+    <div className="relative z-10 flex min-h-[560px] w-full items-center justify-center px-5 py-24 text-center sm:min-h-[640px] sm:px-8">
       <div className="max-w-4xl">
         <p className="mb-4 text-sm uppercase tracking-[0.4em] text-neutral-200">
           Production Process
@@ -30,7 +30,7 @@ return (<section className="bg-[#f5f1ea] text-neutral-900">
     </div>
   </div>
 
-  <div className="mx-auto grid max-w-7xl gap-16 px-6 py-24 md:grid-cols-2 md:items-center">
+  <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-2 md:items-center">
     <div>
       <p className="mb-3 text-sm uppercase tracking-[0.3em] text-neutral-500">
         Distilling
@@ -104,7 +104,7 @@ return (<section className="bg-[#f5f1ea] text-neutral-900">
   </div>
 
   <div className="bg-[#e8dfd2]">
-    <div className="mx-auto grid max-w-7xl gap-16 px-6 py-24 lg:grid-cols-2 lg:items-center">
+    <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2 lg:items-center">
       <div className="order-2 lg:order-1">
        
         <Image src="/images/barrels.png"
@@ -168,7 +168,7 @@ return (<section className="bg-[#f5f1ea] text-neutral-900">
     </div>
   </div>
 
-  <div className="mx-auto max-w-6xl px-6 py-24">
+  <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
     <div className="mb-16 text-center">
       <p className="mb-3 text-sm uppercase tracking-[0.3em] text-neutral-500">
         Finishing
